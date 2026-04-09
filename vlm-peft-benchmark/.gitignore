@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+datasets/data/
+results/
+*.safetensors
+*.bin
+*.pt
+.DS_Store

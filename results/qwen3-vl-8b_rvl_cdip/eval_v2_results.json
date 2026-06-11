@@ -1,0 +1,34 @@
+{
+  "model": "qwen3-vl-8b",
+  "dataset": "rvl_cdip",
+  "num_samples": 300,
+  "metrics": {
+    "Classification_Accuracy": 0.44333333333333336,
+    "mAP": 0.318083437945948,
+    "mAP@10": 0.6847744728678509,
+    "Avg_Latency_sec": 0.19939250625049074,
+    "Peak_GPU_GB": 6.362536430358887
+  },
+  "sample_predictions": [
+    {
+      "pred": "scientific report",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "invoice",
+      "ref": "form"
+    },
+    {
+      "pred": "scientific report",
+      "ref": "resume"
+    },
+    {
+      "pred": "scientific report",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "invoice",
+      "ref": "invoice"
+    }
+  ]
+}

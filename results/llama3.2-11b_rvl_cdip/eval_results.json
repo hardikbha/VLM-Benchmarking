@@ -1,0 +1,32 @@
+{
+  "model": "llama3.2-11b",
+  "dataset": "rvl_cdip",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.0,
+    "char_rougeL": 0.21410771749414398
+  },
+  "sample_predictions": [
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "form"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "resume"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "invoice"
+    }
+  ]
+}

@@ -1,10 +1,39 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+*.pyo
 .env
+venv/
+.venv/
+
+# Project: large data + binary artifacts
 datasets/data/
-results/
-*.safetensors
-*.bin
-*.pt
+datasets/data/**
+
+# LoRA adapters and intermediate checkpoints — too large for git.
+# Keep eval_results.json, eval_v2_results.json, run_config.json, all_results.csv.
+results/**/adapter_model.safetensors
+results/**/adapter_model.bin
+results/**/*.pt
+results/**/checkpoint-*/
+results/**/special_tokens_map.json
+results/**/tokenizer.json
+results/**/tokenizer_config.json
+results/**/tokenizer.model
+results/**/processor_config.json
+results/**/preprocessor_config.json
+results/**/chat_template.jinja
+results/**/added_tokens.json
+results/**/vocab.json
+results/**/merges.txt
+results/**/video_preprocessor_config.json
+
+# Large workdir intermediates
+datasets/data/_rvlcdip_work/
+datasets/data/tobacco3482_raw/
+
+# OS / IDE
 .DS_Store
+.idea/
+.vscode/
+*.swp

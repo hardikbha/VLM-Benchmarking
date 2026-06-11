@@ -1,10 +1,17 @@
 """
 Model loading + LoRA (PEFT) configuration for all 4 VLMs.
+All models loaded from local HF cache snapshots — no network calls.
 """
 
+import os
+from pathlib import Path
 from peft import LoraConfig, get_peft_model, TaskType
-from transformers import AutoProcessor, AutoModelForVision2Seq, BitsAndBytesConfig
+from transformers import AutoProcessor, BitsAndBytesConfig
 import torch
+
+HF_CACHE = Path(
+    os.environ.get("HF_HOME",
+                   Path.home() / ".cache" / "huggingface")) / "hub"
 
 # ─────────────────────────────────────────────
 # Model Registry
@@ -13,31 +20,33 @@ import torch
 MODEL_REGISTRY = {
     "qwen2.5-7b": {
         "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
-        "hf_url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
-        "processor_cls": "AutoProcessor",
-        "model_cls": "Qwen2VLForConditionalGeneration",
+        "cache_dir": "models--Qwen--Qwen2.5-VL-7B-Instruct",
+        "model_cls": "Qwen2_5_VLForConditionalGeneration",
         "lora_target_modules": ["q_proj", "v_proj", "k_proj", "o_proj"],
     },
     "llama3.2-11b": {
         "hf_id": "meta-llama/Llama-3.2-11B-Vision-Instruct",
-        "hf_url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct",
-        "processor_cls": "AutoProcessor",
+        "cache_dir": "models--meta-llama--Llama-3.2-11B-Vision-Instruct",
         "model_cls": "MllamaForConditionalGeneration",
         "lora_target_modules": ["q_proj", "v_proj", "k_proj", "o_proj"],
-        "requires_auth": True,  # Gated model — needs HF login
     },
     "pixtral-12b": {
-        "hf_id": "mistralai/Pixtral-12B-2409",
-        "hf_url": "https://huggingface.co/mistralai/Pixtral-12B-2409",
-        "processor_cls": "AutoProcessor",
+        # Use the HF-transformers-compatible community port (not original mistralai format)
+        "hf_id": "mistral-community/pixtral-12b",
+        "cache_dir": "models--mistral-community--pixtral-12b",
         "model_cls": "LlavaForConditionalGeneration",
         "lora_target_modules": ["q_proj", "v_proj", "k_proj", "o_proj"],
     },
     "llava1.5-7b": {
         "hf_id": "llava-hf/llava-1.5-7b-hf",
-        "hf_url": "https://huggingface.co/llava-hf/llava-1.5-7b-hf",
-        "processor_cls": "AutoProcessor",
+        "cache_dir": "models--llava-hf--llava-1.5-7b-hf",
         "model_cls": "LlavaForConditionalGeneration",
+        "lora_target_modules": ["q_proj", "v_proj", "k_proj", "o_proj"],
+    },
+    "qwen3-vl-8b": {
+        "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "cache_dir": "models--Qwen--Qwen3-VL-8B-Instruct",
+        "model_cls": "Qwen3VLForConditionalGeneration",
         "lora_target_modules": ["q_proj", "v_proj", "k_proj", "o_proj"],
     },
 }
@@ -63,13 +72,37 @@ def get_lora_config(model_name: str) -> LoraConfig:
     )
 
 
+def _get_local_path(model_name: str) -> str:
+    """
+    Return the local snapshot path for a model, falling back to hf_id if not found.
+    This avoids any HF hub HTTP requests when the model is already cached.
+    """
+    cfg = MODEL_REGISTRY[model_name]
+    snap_dir = HF_CACHE / cfg["cache_dir"] / "snapshots"
+    if snap_dir.exists():
+        snaps = sorted(snap_dir.iterdir())
+        if snaps:
+            local = str(snaps[-1])
+            print(f"[INFO] Loading {model_name} from local path: {local}")
+            return local
+    # Fallback: let transformers resolve from hf_id (requires internet or cache)
+    print(
+        f"[WARN] No local snapshot found for {model_name}, falling back to hf_id"
+    )
+    return cfg["hf_id"]
+
+
 # ─────────────────────────────────────────────
 # Model + Processor Loading
 # ─────────────────────────────────────────────
 
-def load_model_and_processor(model_name: str, load_in_4bit: bool = True):
+
+def load_model_and_processor(model_name: str,
+                             load_in_4bit: bool = True,
+                             apply_lora: bool = True):
     """
     Load a VLM with optional 4-bit quantization + LoRA adapter.
+    Uses local snapshot path to bypass HF hub entirely.
 
     Args:
         model_name: Key from MODEL_REGISTRY (e.g. 'qwen2.5-7b')
@@ -79,11 +112,13 @@ def load_model_and_processor(model_name: str, load_in_4bit: bool = True):
         model, processor
     """
     if model_name not in MODEL_REGISTRY:
-        raise ValueError(f"Unknown model '{model_name}'. Choose from: {list(MODEL_REGISTRY.keys())}")
+        raise ValueError(
+            f"Unknown model '{model_name}'. Choose from: {list(MODEL_REGISTRY.keys())}"
+        )
 
     cfg = MODEL_REGISTRY[model_name]
-    hf_id = cfg["hf_id"]
-    print(f"Loading model: {hf_id}")
+    local_path = _get_local_path(model_name)
+    print(f"Loading model: {model_name} → {local_path}")
 
     # 4-bit quantization config
     bnb_config = None
@@ -95,39 +130,47 @@ def load_model_and_processor(model_name: str, load_in_4bit: bool = True):
             bnb_4bit_compute_dtype=torch.bfloat16,
         )
 
-    # Load processor
-    processor = AutoProcessor.from_pretrained(hf_id, trust_remote_code=True)
+    # Load processor from local path
+    processor = AutoProcessor.from_pretrained(local_path,
+                                              trust_remote_code=True)
+
+    # Pixtral tokenizer has no pad token — set it to eos_token
+    if hasattr(processor,
+               "tokenizer") and processor.tokenizer.pad_token is None:
+        processor.tokenizer.pad_token = processor.tokenizer.eos_token
+        processor.tokenizer.pad_token_id = processor.tokenizer.eos_token_id
 
     # Load model (handle special cases per architecture)
-    if cfg["model_cls"] == "Qwen2VLForConditionalGeneration":
-        from transformers import Qwen2VLForConditionalGeneration
-        model = Qwen2VLForConditionalGeneration.from_pretrained(
-            hf_id,
-            quantization_config=bnb_config,
-            device_map="auto",
-            torch_dtype=torch.bfloat16,
-            trust_remote_code=True,
-        )
+    common_kwargs = dict(
+        quantization_config=bnb_config,
+        device_map="auto",
+        dtype=torch.bfloat16,
+    )
+
+    if cfg["model_cls"] == "Qwen2_5_VLForConditionalGeneration":
+        from transformers import Qwen2_5_VLForConditionalGeneration
+        model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            local_path, trust_remote_code=True, **common_kwargs)
+    elif cfg["model_cls"] == "Qwen3VLForConditionalGeneration":
+        from transformers import Qwen3VLForConditionalGeneration
+        model = Qwen3VLForConditionalGeneration.from_pretrained(
+            local_path, trust_remote_code=True, **common_kwargs)
     elif cfg["model_cls"] == "MllamaForConditionalGeneration":
         from transformers import MllamaForConditionalGeneration
+        # Llama 3.2 Vision uses cross-attention for images — device_map="auto"
+        # across multiple GPUs causes device mismatch. Pin to single GPU.
+        llama_kwargs = {**common_kwargs, "device_map": {"": 0}}
         model = MllamaForConditionalGeneration.from_pretrained(
-            hf_id,
-            quantization_config=bnb_config,
-            device_map="auto",
-            torch_dtype=torch.bfloat16,
-        )
+            local_path, **llama_kwargs)
     else:
         from transformers import LlavaForConditionalGeneration
         model = LlavaForConditionalGeneration.from_pretrained(
-            hf_id,
-            quantization_config=bnb_config,
-            device_map="auto",
-            torch_dtype=torch.bfloat16,
-        )
+            local_path, **common_kwargs)
 
-    # Apply LoRA
-    lora_config = get_lora_config(model_name)
-    model = get_peft_model(model, lora_config)
-    model.print_trainable_parameters()
+    # Apply LoRA (skip during eval — PeftModel.from_pretrained loads adapter instead)
+    if apply_lora:
+        lora_config = get_lora_config(model_name)
+        model = get_peft_model(model, lora_config)
+        model.print_trainable_parameters()
 
     return model, processor

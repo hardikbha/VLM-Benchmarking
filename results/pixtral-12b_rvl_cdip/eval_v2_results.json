@@ -1,0 +1,34 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "rvl_cdip",
+  "num_samples": 300,
+  "metrics": {
+    "Classification_Accuracy": 0.0,
+    "mAP": 0.0775918638575956,
+    "mAP@10": 0.11431051587301587,
+    "Avg_Latency_sec": 6.137406693762168,
+    "Peak_GPU_GB": 9.118424892425537
+  },
+  "sample_predictions": [
+    {
+      "pred": "Classify this document into one of the predefined categories..Classify this document into one of the predefined categories. classify this document into one of the categories.ify vieil",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories..Classify this document into one of the predefined categories. classify this document into one of the categories. classifyClass revendicati",
+      "ref": "form"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories..Classify this document into one of the predefined categories. classify this document into one of the categories. classify this documentify",
+      "ref": "resume"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories..Classify this document into one of the predefined categories. classify this document into one of the categories. classifyify revendication",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories..Classify this document into one of the predefined categories. classify this document into one of the categories. classifyClass revendicati",
+      "ref": "invoice"
+    }
+  ]
+}

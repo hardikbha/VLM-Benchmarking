@@ -1,0 +1,34 @@
+{
+  "model": "llava1.5-7b",
+  "dataset": "rvl_cdip",
+  "num_samples": 300,
+  "metrics": {
+    "Classification_Accuracy": 0.0,
+    "mAP": 0.0775918638575956,
+    "mAP@10": 0.11431051587301587,
+    "Avg_Latency_sec": 4.678081274156769,
+    "Peak_GPU_GB": 4.310579299926758
+  },
+  "sample_predictions": [
+    {
+      "pred": "                         ",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "                  ",
+      "ref": "form"
+    },
+    {
+      "pred": "                      ",
+      "ref": "resume"
+    },
+    {
+      "pred": "                 ",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "                  ",
+      "ref": "invoice"
+    }
+  ]
+}

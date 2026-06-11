@@ -1,0 +1,34 @@
+{
+  "model": "llama3.2-11b",
+  "dataset": "rvl_cdip",
+  "num_samples": 300,
+  "metrics": {
+    "Classification_Accuracy": 0.0,
+    "mAP": 0.0775918638575956,
+    "mAP@10": 0.11431051587301587,
+    "Avg_Latency_sec": 0.7663424675756445,
+    "Peak_GPU_GB": 7.702747344970703
+  },
+  "sample_predictions": [
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "form"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "resume"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "invoice"
+    }
+  ]
+}

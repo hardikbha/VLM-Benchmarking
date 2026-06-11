@@ -1,0 +1,39 @@
+{
+  "model": "llava1.5-7b",
+  "dataset": "docvqa",
+  "num_samples": 300,
+  "metrics": {
+    "Primary_Metric": 0.14672475132746043,
+    "Exact_Match": 0.06666666666666667,
+    "ANLS": 0.14672475132746043,
+    "Accuracy": 0.18,
+    "OCR_Baseline_Metric": 0.13977318437589348,
+    "Vision_Gain": 0.0069515669515669565,
+    "CI_Lower": 0.1126906212398245,
+    "CI_Upper": 0.18516736946207712,
+    "Avg_Latency_sec": 0.5923805974330754,
+    "Peak_GPU_GB": 4.305532455444336
+  },
+  "sample_predictions": [
+    {
+      "pred": "The actual value per 1000 for 1975 is 0.00.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "University is not mentioned in the document.",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "TCC",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "University is located in New York.",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "To 'J. S. Spipps Clinic'",
+      "ref": "['Paul']"
+    }
+  ]
+}

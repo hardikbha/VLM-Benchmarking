@@ -1,0 +1,39 @@
+{
+  "model": "llama3.2-11b",
+  "dataset": "textvqa",
+  "num_samples": 300,
+  "metrics": {
+    "Primary_Metric": 0.21012347359096584,
+    "Exact_Match": 0.02666666666666667,
+    "ANLS": 0.08437024123504146,
+    "Accuracy": 0.13333333333333333,
+    "OCR_Baseline_Metric": 0.03997906137559535,
+    "Vision_Gain": 0.1701444122153705,
+    "CI_Lower": 0.06045458607222436,
+    "CI_Upper": 0.11282925962617549,
+    "Avg_Latency_sec": 0.5670949345268309,
+    "Peak_GPU_GB": 7.702746391296387
+  },
+  "sample_predictions": [
+    {
+      "pred": "Answer:",
+      "ref": "['nous les gosses', 'dakota', 'clos culombu', 'dakota digital', 'dakota', 'dakota', 'dakota digital', 'dakota digital', 'dakota', 'dakota']"
+    },
+    {
+      "pred": "The small white text reads \"copenhagen\".",
+      "ref": "['copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'thursday', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen']"
+    },
+    {
+      "pred": "This is a sublimely self righteous ale.",
+      "ref": "['ale', 'sublimely self-righteous ale', 'stone', 'ale', 'self righteous', 'ale', 'ale', 'ale', 'ale', 'ale']"
+    },
+    {
+      "pred": "The brand of the liquor on the right is bowmore.",
+      "ref": "['bowmore ', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore islay', 'dowmore islay', 'bowmore islay']"
+    },
+    {
+      "pred": "The drink on the right is aged for 10 years.",
+      "ref": "['10 years', '10 year', '10 years', '10 years ', '10 years', '10 years', '10 years', '10 years', 'martial arts', '10']"
+    }
+  ]
+}

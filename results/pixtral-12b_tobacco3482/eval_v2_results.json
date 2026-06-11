@@ -1,0 +1,34 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "tobacco3482",
+  "num_samples": 300,
+  "metrics": {
+    "Classification_Accuracy": 0.0,
+    "mAP": 0.1142230550882802,
+    "mAP@10": 0.20756349206349203,
+    "Avg_Latency_sec": 7.8223163182319455,
+    "Peak_GPU_GB": 9.162024974822998
+  },
+  "sample_predictions": [
+    {
+      "pred": "",
+      "ref": "memo"
+    },
+    {
+      "pred": "",
+      "ref": "letter"
+    },
+    {
+      "pred": "",
+      "ref": "letter"
+    },
+    {
+      "pred": "",
+      "ref": "form"
+    },
+    {
+      "pred": "",
+      "ref": "form"
+    }
+  ]
+}

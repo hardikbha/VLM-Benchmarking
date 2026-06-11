@@ -1,0 +1,31 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "textvqa",
+  "split": "validation",
+  "num_samples": 300,
+  "metrics": {
+    "substring_match": 0.08666666666666667
+  },
+  "sample_predictions": [
+    {
+      "pred": "Answer:Answer:",
+      "ref": "['nous les gosses', 'dakota', 'clos culombu', 'dakota digital', 'dakota', 'dakota', 'dakota digital', 'dakota digital', 'dakota', 'dakota']"
+    },
+    {
+      "pred": ":::answer::answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer",
+      "ref": "['copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'thursday', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen']"
+    },
+    {
+      "pred": "Answer:Answer:::",
+      "ref": "['ale', 'sublimely self-righteous ale', 'stone', 'ale', 'self righteous', 'ale', 'ale', 'ale', 'ale', 'ale']"
+    },
+    {
+      "pred": "Answer:",
+      "ref": "['bowmore ', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore islay', 'dowmore islay', 'bowmore islay']"
+    },
+    {
+      "pred": "Answer:Answer:Answer:",
+      "ref": "['10 years', '10 year', '10 years', '10 years ', '10 years', '10 years', '10 years', '10 years', 'martial arts', '10']"
+    }
+  ]
+}

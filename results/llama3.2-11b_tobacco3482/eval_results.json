@@ -1,0 +1,32 @@
+{
+  "model": "llama3.2-11b",
+  "dataset": "tobacco3482",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.006666666666666667,
+    "char_rougeL": 0.14207308008506025
+  },
+  "sample_predictions": [
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "memo"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "letter"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "letter"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "form"
+    },
+    {
+      "pred": "Classify this document into one of the predefined categories.",
+      "ref": "form"
+    }
+  ]
+}

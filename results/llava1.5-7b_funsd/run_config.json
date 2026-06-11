@@ -1,0 +1,9 @@
+{
+  "model": "llava1.5-7b",
+  "dataset": "funsd",
+  "output_dir": "/home/sachin.chaudhary/saumya_work/VLM-Benchmarking/results/llava1.5-7b_funsd",
+  "epochs": 3,
+  "batch_size": 2,
+  "lr": 0.0002,
+  "load_in_4bit": true
+}

@@ -1,0 +1,31 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "docvqa",
+  "split": "validation",
+  "num_samples": 300,
+  "metrics": {
+    "substring_match": 0.37666666666666665
+  },
+  "sample_predictions": [
+    {
+      "pred": "The 'actual' value per 1000, during the year 1975 is approximately 0.28.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "duc",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "",
+      "ref": "['Paul']"
+    }
+  ]
+}

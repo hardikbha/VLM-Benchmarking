@@ -1,0 +1,39 @@
+{
+  "model": "llama3.2-11b",
+  "dataset": "docvqa",
+  "num_samples": 300,
+  "metrics": {
+    "Primary_Metric": 0.08776107362014898,
+    "Exact_Match": 0.04,
+    "ANLS": 0.08776107362014898,
+    "Accuracy": 0.11333333333333333,
+    "OCR_Baseline_Metric": 0.07681492454899991,
+    "Vision_Gain": 0.010946149071149075,
+    "CI_Lower": 0.06062913589254024,
+    "CI_Upper": 0.11786072484007096,
+    "Avg_Latency_sec": 0.7874248098178456,
+    "Peak_GPU_GB": 7.702746868133545
+  },
+  "sample_predictions": [
+    {
+      "pred": "The actual value per 1000 during the year 1975 is approximately 0.28.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "Answer:",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "Answer:",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "The university is located in San Diego.",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "The document is sent to Pat.",
+      "ref": "['Paul']"
+    }
+  ]
+}

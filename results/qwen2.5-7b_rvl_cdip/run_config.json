@@ -1,0 +1,10 @@
+{
+  "model": "qwen2.5-7b",
+  "dataset": "rvl_cdip",
+  "output_dir": "/home/sachin.chaudhary/saumya_work/VLM-Benchmarking/results/qwen2.5-7b_rvl_cdip",
+  "epochs": 3,
+  "batch_size": 1,
+  "lr": 0.0002,
+  "load_in_4bit": true,
+  "max_steps": 1000
+}

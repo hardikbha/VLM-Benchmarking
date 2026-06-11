@@ -1,0 +1,31 @@
+{
+  "model": "llama3.2-11b",
+  "dataset": "docvqa",
+  "split": "validation",
+  "num_samples": 300,
+  "metrics": {
+    "substring_match": 0.6266666666666667
+  },
+  "sample_predictions": [
+    {
+      "pred": "The actual value per 1000 during the year 1975 is around 0.28.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "The university mentioned in the document is University of California, San Diego.",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "Answer:",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "The university is located in San Diego.",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "The document is sent to \u2018Rita\u2019.",
+      "ref": "['Paul']"
+    }
+  ]
+}

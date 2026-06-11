@@ -1,0 +1,31 @@
+{
+  "model": "qwen2.5-7b",
+  "dataset": "textvqa",
+  "split": "validation",
+  "num_samples": 300,
+  "metrics": {
+    "substring_match": 0.9
+  },
+  "sample_predictions": [
+    {
+      "pred": "The brand of the camera in the image is \"Dakota Digital.\"",
+      "ref": "['nous les gosses', 'dakota', 'clos culombu', 'dakota digital', 'dakota', 'dakota', 'dakota digital', 'dakota digital', 'dakota', 'dakota']"
+    },
+    {
+      "pred": "The small white text spells \"Copenhagen\".",
+      "ref": "['copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'thursday', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen']"
+    },
+    {
+      "pred": "The answer is \"self-righteous\".",
+      "ref": "['ale', 'sublimely self-righteous ale', 'stone', 'ale', 'self righteous', 'ale', 'ale', 'ale', 'ale', 'ale']"
+    },
+    {
+      "pred": "The brand of liquor on the right is \"Bowmore.\"",
+      "ref": "['bowmore ', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore islay', 'dowmore islay', 'bowmore islay']"
+    },
+    {
+      "pred": "The drink on the right has been aged for 10 years.",
+      "ref": "['10 years', '10 year', '10 years', '10 years ', '10 years', '10 years', '10 years', '10 years', 'martial arts', '10']"
+    }
+  ]
+}

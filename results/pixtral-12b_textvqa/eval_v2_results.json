@@ -1,0 +1,39 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "textvqa",
+  "num_samples": 300,
+  "metrics": {
+    "Primary_Metric": 0.08295423629953849,
+    "Exact_Match": 0.013333333333333334,
+    "ANLS": 0.04649960462029427,
+    "Accuracy": 0.07666666666666666,
+    "OCR_Baseline_Metric": 0.0242234648441545,
+    "Vision_Gain": 0.058730771455383995,
+    "CI_Lower": 0.02766225818294784,
+    "CI_Upper": 0.06512794957967372,
+    "Avg_Latency_sec": 5.063500800961629,
+    "Peak_GPU_GB": 9.274105072021484
+  },
+  "sample_predictions": [
+    {
+      "pred": "Answer:Answer:",
+      "ref": "['nous les gosses', 'dakota', 'clos culombu', 'dakota digital', 'dakota', 'dakota', 'dakota digital', 'dakota digital', 'dakota', 'dakota']"
+    },
+    {
+      "pred": ":::answer::answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:answer:",
+      "ref": "['copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'thursday', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen']"
+    },
+    {
+      "pred": "Answer:Answer:::",
+      "ref": "['ale', 'sublimely self-righteous ale', 'stone', 'ale', 'self righteous', 'ale', 'ale', 'ale', 'ale', 'ale']"
+    },
+    {
+      "pred": "Answer:",
+      "ref": "['bowmore ', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore islay', 'dowmore islay', 'bowmore islay']"
+    },
+    {
+      "pred": "Answer:Answer:Answer:",
+      "ref": "['10 years', '10 year', '10 years', '10 years ', '10 years', '10 years', '10 years', '10 years', 'martial arts', '10']"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "model": "qwen3-vl-8b",
+  "dataset": "textvqa",
+  "num_samples": 300,
+  "metrics": {
+    "Primary_Metric": 0.8215238095238095,
+    "Exact_Match": 0.7666666666666667,
+    "ANLS": 0.845223507257563,
+    "Accuracy": 0.8766666666666667,
+    "OCR_Baseline_Metric": 0.6294910752016015,
+    "Vision_Gain": 0.19203273432220802,
+    "CI_Lower": 0.8072873545622191,
+    "CI_Upper": 0.8824044371571269,
+    "Avg_Latency_sec": 0.302149262316525,
+    "Peak_GPU_GB": 6.408541202545166
+  },
+  "sample_predictions": [
+    {
+      "pred": "dakota digital",
+      "ref": "['nous les gosses', 'dakota', 'clos culombu', 'dakota digital', 'dakota', 'dakota', 'dakota digital', 'dakota digital', 'dakota', 'dakota']"
+    },
+    {
+      "pred": "copenhagen",
+      "ref": "['copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen', 'thursday', 'copenhagen', 'copenhagen', 'copenhagen', 'copenhagen']"
+    },
+    {
+      "pred": "self-righteous ale",
+      "ref": "['ale', 'sublimely self-righteous ale', 'stone', 'ale', 'self righteous', 'ale', 'ale', 'ale', 'ale', 'ale']"
+    },
+    {
+      "pred": "longmo",
+      "ref": "['bowmore ', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore', 'bowmore islay', 'dowmore islay', 'bowmore islay']"
+    },
+    {
+      "pred": "10 years",
+      "ref": "['10 years', '10 year', '10 years', '10 years ', '10 years', '10 years', '10 years', '10 years', 'martial arts', '10']"
+    }
+  ]
+}

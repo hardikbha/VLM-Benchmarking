@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5-7b",
+  "dataset": "rvl_cdip",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.08,
+    "char_rougeL": 0.14040489130913136
+  },
+  "sample_predictions": [
+    {
+      "pred": "The document is classified as 'form'.",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "The document appears to be an \"invoice\" based on the presence of fields such as \"amount,\" \"date,\" and \"customer name.\"",
+      "ref": "form"
+    },
+    {
+      "pred": "The document appears to be an \"invoice\" based on the structure and content typical of invoices, such as the header indicating the company name (\"Invoice\"), the details of services or products provided",
+      "ref": "resume"
+    },
+    {
+      "pred": "The document appears to be an \"invoice\" based on the elements present such as the header, footer, and the structured format typical of invoices.",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "The document appears to be an \"invoice\" based on the presence of fields such as \"amount,\" \"date,\" and \"customer name.\"",
+      "ref": "invoice"
+    }
+  ]
+}

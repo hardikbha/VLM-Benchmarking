@@ -1,0 +1,38 @@
+{
+  "model": "qwen3-vl-8b",
+  "dataset": "funsd",
+  "num_samples": 50,
+  "metrics": {
+    "CER": 0.8600202980041987,
+    "WER": 1.0097462403881918,
+    "OCR_Baseline_Metric": 0.8600202980041987,
+    "Vision_Gain": 0.0,
+    "CI_Lower": 0.8400626890282357,
+    "CI_Upper": 0.8824486416521578,
+    "Avg_Latency_sec": 5.161320328004658,
+    "Tokens_Generated": 99.28,
+    "Peak_GPU_GB": 6.3381571769714355
+  },
+  "sample_predictions": [
+    {
+      "pred": "```text\nExtracted text fields from the document image:\n\nAdmission,Admission,Admission,Admission,Admission,AdF,Admission,Admission,Admission,Admission,AdF,Admission,Admission,Admission,AdF,AdF,AdF,AdF,",
+      "ref": "TO: DATE: 3 Fax: NOTE: 82092117 614 -466 -5087 Dec 10 '98 17 :46 P. 01 ATT. GEN. ADMIN. OFFICE Attorney General Betty D. Montgomery CONFIDENTIAL FACSIMILE TRANSMISSION COVER SHEET (614) 466- 5087 FAX "
+    },
+    {
+      "pred": "```text\nExtracted text fields from the document image:\n\nField: Document type (Form/Document) (Presumably from a form or document) (Form/Document)\nField: Document type (Form/Document) (Presumably from ",
+      "ref": "TO: FROM: x SUBJECT: DIVISION: DIVISION: DIVISION: DIVISION: REGION: DIVISION: DIVISION: DIVISION: 225 27 15 31 18 19 20 82200067 09/ 17/ 97 10: 55 603 841 1898 LORILLARD PTLD \u2611 001 K. A. Sparrow T. D"
+    },
+    {
+      "pred": "```text\nExtracted text fields from the document image:\n\nPage 1\n\nDocument Text:\n\nHorizon, M\nC\nF\nT\nC\nT\nF\nS\nI\nI\nI\nC\nI\nT\nT\nS\nI\nI\nI\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\nT\n",
+      "ref": "TO: FROM: DATE: MANUFACTURER: BRAND: Oct. Dec. Jan. Nov. X B&W 82250337 COMPETITIVE PRODUCT INTRODUCTION PROGRESS REPORT Sam Zolot Kool Waterfall All Packings TYPE OF PACKINGS: D. J. Landro 2- Dec- 97"
+    },
+    {
+      "pred": "```text\nExtracted text fields from the document image:\n\nLine 1:  (Horizontally aligned, left margin) (Horizontally aligned, left margin) (Horizontally aligned, left margin) (Horizontally aligned, left",
+      "ref": "17 cc: : From: Area: Region: 5 X Chains: Independents: 82251504 11/05/97 11: 03 813 384 0683 LORILLARD TAMPA GREENSBOR 0002/ 003 Retail Excel Progress Report Submission for: Distribution by/ to: DM to"
+    },
+    {
+      "pred": "```text\nAdapted from the document image, here is the extracted text:\n\nAdapted from the document image, here is the extracted text:\n\nAdapted from the document image, here is the extracted text:\n\nAdapte",
+      "ref": "AUG 4 SEP 15 JUN 23 MAY 12 REGION: DIVISION: 7 7 TO: FROM: SUBJECT: OLOGOLD.XLS 82252956 GEOGRAPHY DISTRIBUTION 144/14 93 K. A. Sparrow SUBMISSION DATE D. J. Landro OLD GOLD MENTHOL LIGHTS & ULTRA LIG"
+    }
+  ]
+}

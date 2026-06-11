@@ -1,0 +1,31 @@
+{
+  "model": "llava1.5-7b",
+  "dataset": "docvqa",
+  "split": "validation",
+  "num_samples": 300,
+  "metrics": {
+    "substring_match": 0.14
+  },
+  "sample_predictions": [
+    {
+      "pred": "The actual value per 1000 for 1975 is 0.00.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "University is not mentioned in the document.",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "TCC",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "University is located in New York.",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "To 'J. S. Spipps Clinic'",
+      "ref": "['Paul']"
+    }
+  ]
+}

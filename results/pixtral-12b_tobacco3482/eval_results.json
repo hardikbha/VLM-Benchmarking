@@ -1,0 +1,32 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "tobacco3482",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.0,
+    "char_rougeL": 0.005706301140940961
+  },
+  "sample_predictions": [
+    {
+      "pred": "",
+      "ref": "memo"
+    },
+    {
+      "pred": "",
+      "ref": "letter"
+    },
+    {
+      "pred": "",
+      "ref": "letter"
+    },
+    {
+      "pred": "",
+      "ref": "form"
+    },
+    {
+      "pred": "",
+      "ref": "form"
+    }
+  ]
+}

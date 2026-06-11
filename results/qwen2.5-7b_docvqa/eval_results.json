@@ -1,0 +1,31 @@
+{
+  "model": "qwen2.5-7b",
+  "dataset": "docvqa",
+  "split": "validation",
+  "num_samples": 300,
+  "metrics": {
+    "substring_match": 0.8433333333333334
+  },
+  "sample_predictions": [
+    {
+      "pred": "The 'actual' value per 1000, during the year 1975, is 0.28.\n\nTherefore, the answer is 0.28.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "Answer: University of California, San Diego.\nAnswer.",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "Answer: ITC Limited",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "The university is located in San Diego, California.\n\nTherefore, the answer is \"San Diego, California\".",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "To whom is the document sent?\n\nAnswer: Paul",
+      "ref": "['Paul']"
+    }
+  ]
+}

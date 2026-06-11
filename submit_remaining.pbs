@@ -1,0 +1,112 @@
+#!/bin/bash
+#PBS -N VLM_Remaining
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=4
+#PBS -j oe
+#PBS -o /home/sachin.chaudhary/saumya_work/VLM-Benchmarking/logs/remaining_pbs.log
+
+set -uo pipefail
+
+WORKDIR="/home/sachin.chaudhary/saumya_work/VLM-Benchmarking"
+cd "$WORKDIR"
+mkdir -p logs results
+
+echo "[START] $(date) | Job: $PBS_JOBID | Node: $(hostname)"
+nvidia-smi --query-gpu=index,name,memory.free,memory.total --format=csv,noheader
+echo "============================================"
+
+source "$WORKDIR/venv/bin/activate"
+python -c "import torch; print('[INFO] torch:', torch.__version__, '| CUDA:', torch.cuda.is_available(), '| GPUs:', torch.cuda.device_count())"
+
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$WORKDIR:${PYTHONPATH:-}"
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+MAX_STEPS=1000
+BATCH_SIZE=1
+
+# 12 remaining experiments from the first run
+EXPERIMENTS=(
+    "qwen2.5-7b tobacco3482"
+    "qwen2.5-7b docvqa"
+    "llama3.2-11b funsd"
+    "llama3.2-11b cord"
+    "llama3.2-11b rvl_cdip"
+    "llama3.2-11b tobacco3482"
+    "llama3.2-11b docvqa"
+    "llama3.2-11b textvqa"
+    "pixtral-12b tobacco3482"
+    "pixtral-12b docvqa"
+    "llava1.5-7b tobacco3482"
+    "llava1.5-7b docvqa"
+)
+
+TOTAL=${#EXPERIMENTS[@]}
+DONE=0
+FAILED=0
+IDX=0
+
+for EXP in "${EXPERIMENTS[@]}"; do
+    IDX=$((IDX+1))
+    MODEL=$(echo "$EXP" | cut -d' ' -f1)
+    DATASET=$(echo "$EXP" | cut -d' ' -f2)
+    OUT="$WORKDIR/results/${MODEL}_${DATASET}"
+    LOG="$WORKDIR/logs/${MODEL}_${DATASET}.log"
+
+    echo ""
+    echo "============================================"
+    echo "[PROGRESS] $IDX/$TOTAL  |  $MODEL / $DATASET  |  $(date)"
+    echo "============================================"
+
+    if [ -f "$OUT/adapter_config.json" ]; then
+        echo "[SKIP] Already completed"
+        DONE=$((DONE+1))
+        continue
+    fi
+
+    if [ ! -d "$WORKDIR/datasets/data/${DATASET}" ]; then
+        echo "[SKIP] Dataset $DATASET not ready"
+        continue
+    fi
+
+    mkdir -p "$OUT"
+
+    echo "[TRAIN] $MODEL on $DATASET (max_steps=$MAX_STEPS, bs=$BATCH_SIZE) ..."
+    python "$WORKDIR/scripts/train.py" \
+        --model    "$MODEL"    \
+        --dataset  "$DATASET"  \
+        --output_dir "$OUT"    \
+        --epochs   3           \
+        --batch_size $BATCH_SIZE \
+        --lr       2e-4        \
+        --max_steps $MAX_STEPS \
+        --load_in_4bit         \
+        2>&1 | tee "$LOG"
+
+    if [ -f "$OUT/adapter_config.json" ]; then
+        echo "[EVAL] Running evaluation for $MODEL / $DATASET ..."
+        python "$WORKDIR/scripts/evaluate.py" \
+            --model      "$MODEL"   \
+            --dataset    "$DATASET" \
+            --checkpoint "$OUT"     \
+            2>&1 | tee -a "$LOG"
+
+        echo "[DONE] $MODEL / $DATASET  →  saved to $OUT  |  $(date)"
+        DONE=$((DONE+1))
+    else
+        echo "[FAIL] Training failed for $MODEL / $DATASET"
+        rm -rf "$OUT"
+        FAILED=$((FAILED+1))
+    fi
+done
+
+echo ""
+echo "============================================"
+echo "[JOB COMPLETE] $(date)"
+echo "  Completed : $DONE / $TOTAL"
+echo "  Failed    : $FAILED"
+echo "Results:"
+ls "$WORKDIR/results/"
+echo "============================================"

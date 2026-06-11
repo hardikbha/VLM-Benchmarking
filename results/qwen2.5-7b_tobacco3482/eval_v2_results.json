@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-7b",
+  "dataset": "tobacco3482",
+  "num_samples": 300,
+  "metrics": {
+    "Classification_Accuracy": 0.08333333333333333,
+    "mAP": 0.10362693192571723,
+    "mAP@10": 0.15884920634920635,
+    "Avg_Latency_sec": 1.0258852856047451,
+    "Peak_GPU_GB": 8.139657974243164
+  },
+  "sample_predictions": [
+    {
+      "pred": "Form",
+      "ref": "memo"
+    },
+    {
+      "pred": "Form",
+      "ref": "letter"
+    },
+    {
+      "pred": "Form",
+      "ref": "letter"
+    },
+    {
+      "pred": "The document is classified as \"Letter\".",
+      "ref": "form"
+    },
+    {
+      "pred": "ADVE",
+      "ref": "form"
+    }
+  ]
+}

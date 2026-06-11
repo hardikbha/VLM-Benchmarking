@@ -1,0 +1,158 @@
+#!/bin/bash
+#PBS -N VLM_Benchmark
+#PBS -q workq
+#PBS -l select=1:ncpus=16:ngpus=4
+#PBS -j oe
+#PBS -o /home/sachin.chaudhary/saumya_work/VLM-Benchmarking/logs/benchmark_${PBS_JOBID}.log
+
+set -uo pipefail
+
+WORKDIR="/home/sachin.chaudhary/saumya_work/VLM-Benchmarking"
+cd "$WORKDIR"
+
+mkdir -p logs results
+
+echo "[START] $(date) | Job: $PBS_JOBID | Node: $(hostname)"
+nvidia-smi
+echo "============================================"
+
+# Activate project venv
+source "$WORKDIR/venv/bin/activate"
+
+# Verify Python and torch
+python -c "import torch; print('[INFO] torch:', torch.__version__, '| CUDA:', torch.cuda.is_available(), '| GPUs:', torch.cuda.device_count())"
+
+# Force offline mode — models and datasets already downloaded to HF cache
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$WORKDIR:${PYTHONPATH:-}"
+
+DATASETS="funsd cord rvl_cdip tobacco3482 docvqa textvqa"
+
+# -------------------------------------------------------
+# run_model_on_gpu <GPU_ID> <MODEL_NAME>
+#   Runs training + evaluation for one model across all 6
+#   datasets sequentially on the assigned GPU.
+# -------------------------------------------------------
+run_model_on_gpu() {
+    local GPU_ID=$1
+    local MODEL=$2
+    export CUDA_VISIBLE_DEVICES=$GPU_ID
+
+    echo "[GPU $GPU_ID] Starting $MODEL at $(date)"
+
+    for DATASET in $DATASETS; do
+        OUT="$WORKDIR/results/${MODEL}_${DATASET}"
+
+        # Smart resume: skip if already completed
+        if [ -f "$OUT/adapter_config.json" ]; then
+            echo "[GPU $GPU_ID] SKIP $MODEL/$DATASET (already done)"
+            continue
+        fi
+
+        # Skip if dataset directory not yet downloaded
+        if [ ! -d "$WORKDIR/datasets/data/${DATASET}" ]; then
+            echo "[GPU $GPU_ID] SKIP $MODEL/$DATASET (dataset not downloaded yet)"
+            continue
+        fi
+
+        mkdir -p "$OUT"
+        echo "[GPU $GPU_ID] TRAIN  $MODEL / $DATASET  $(date)"
+
+        python "$WORKDIR/scripts/train.py" \
+            --model "$MODEL" \
+            --dataset "$DATASET" \
+            --output_dir "$OUT" \
+            --epochs 3 \
+            --batch_size 2 \
+            --lr 2e-4 \
+            --load_in_4bit \
+            >> "$WORKDIR/logs/${MODEL}_${DATASET}.log" 2>&1 || \
+            echo "[GPU $GPU_ID] WARN: train failed for $MODEL/$DATASET — see log"
+
+        echo "[GPU $GPU_ID] EVAL   $MODEL / $DATASET  $(date)"
+
+        python "$WORKDIR/scripts/evaluate.py" \
+            --model "$MODEL" \
+            --dataset "$DATASET" \
+            --checkpoint "$OUT" \
+            >> "$WORKDIR/logs/${MODEL}_${DATASET}.log" 2>&1 || \
+            echo "[GPU $GPU_ID] WARN: eval failed for $MODEL/$DATASET — see log"
+
+        echo "[GPU $GPU_ID] DONE   $MODEL / $DATASET  $(date)"
+    done
+
+    echo "[GPU $GPU_ID] All datasets done for $MODEL at $(date)"
+}
+
+# -------------------------------------------------------
+# Parallelism: 4 GPUs across 3 available models
+#   GPU 0 → qwen2.5-7b  (7B)  → all 6 datasets
+#   GPU 1 → pixtral-12b (12B) → all 6 datasets
+#   GPU 2 → llava1.5-7b (7B)  → first 3 datasets
+#   GPU 3 → llava1.5-7b (7B)  → last  3 datasets
+#
+# NOTE: llama3.2-11b requires HF access approval.
+#   Once approved, run: python download_models.py
+#   Then resubmit with llama3.2-11b added on GPU 1
+#   and pixtral moved to GPU 2, llava split on GPU 3.
+# -------------------------------------------------------
+
+# Split llava across 2 GPUs to utilize all 4
+run_model_on_gpu_datasets() {
+    local GPU_ID=$1
+    local MODEL=$2
+    shift 2
+    local DATASET_LIST="$@"
+    export CUDA_VISIBLE_DEVICES=$GPU_ID
+
+    echo "[GPU $GPU_ID] Starting $MODEL (split) at $(date)"
+
+    for DATASET in $DATASET_LIST; do
+        OUT="$WORKDIR/results/${MODEL}_${DATASET}"
+        if [ -f "$OUT/adapter_config.json" ]; then
+            echo "[GPU $GPU_ID] SKIP $MODEL/$DATASET (already done)"
+            continue
+        fi
+        if [ ! -d "$WORKDIR/datasets/data/${DATASET}" ]; then
+            echo "[GPU $GPU_ID] SKIP $MODEL/$DATASET (dataset not downloaded yet)"
+            continue
+        fi
+        mkdir -p "$OUT"
+        echo "[GPU $GPU_ID] TRAIN  $MODEL / $DATASET  $(date)"
+        python "$WORKDIR/scripts/train.py" \
+            --model "$MODEL" \
+            --dataset "$DATASET" \
+            --output_dir "$OUT" \
+            --epochs 3 \
+            --batch_size 2 \
+            --lr 2e-4 \
+            --load_in_4bit \
+            >> "$WORKDIR/logs/${MODEL}_${DATASET}_gpu${GPU_ID}.log" 2>&1 || \
+            echo "[GPU $GPU_ID] WARN: train failed for $MODEL/$DATASET"
+        echo "[GPU $GPU_ID] EVAL   $MODEL / $DATASET  $(date)"
+        python "$WORKDIR/scripts/evaluate.py" \
+            --model "$MODEL" \
+            --dataset "$DATASET" \
+            --checkpoint "$OUT" \
+            >> "$WORKDIR/logs/${MODEL}_${DATASET}_gpu${GPU_ID}.log" 2>&1 || \
+            echo "[GPU $GPU_ID] WARN: eval failed for $MODEL/$DATASET"
+        echo "[GPU $GPU_ID] DONE   $MODEL / $DATASET  $(date)"
+    done
+    echo "[GPU $GPU_ID] Done at $(date)"
+}
+
+run_model_on_gpu 0 qwen2.5-7b  &
+run_model_on_gpu 1 pixtral-12b &
+run_model_on_gpu_datasets 2 llava1.5-7b funsd cord rvl_cdip &
+run_model_on_gpu_datasets 3 llava1.5-7b tobacco3482 docvqa textvqa &
+
+# Wait for all 4 GPU workers to finish
+wait
+
+echo "============================================"
+echo "[COMPLETE] All 18 experiments done at $(date)"
+echo "(llama3.2-11b skipped - needs HF access approval)"
+echo "[RESULTS directory]"
+ls "$WORKDIR/results/"
+echo "============================================"

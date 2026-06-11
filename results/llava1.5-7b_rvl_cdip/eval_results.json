@@ -1,0 +1,32 @@
+{
+  "model": "llava1.5-7b",
+  "dataset": "rvl_cdip",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.0,
+    "char_rougeL": 0.0
+  },
+  "sample_predictions": [
+    {
+      "pred": "               ",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "          ",
+      "ref": "form"
+    },
+    {
+      "pred": "             ",
+      "ref": "resume"
+    },
+    {
+      "pred": "         ",
+      "ref": "scientific report"
+    },
+    {
+      "pred": "          ",
+      "ref": "invoice"
+    }
+  ]
+}

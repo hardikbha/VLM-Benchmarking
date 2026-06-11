@@ -1,0 +1,32 @@
+{
+  "model": "llava1.5-7b",
+  "dataset": "tobacco3482",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.0,
+    "char_rougeL": 0.0892063492063492
+  },
+  "sample_predictions": [
+    {
+      "pred": "AD                                                              ",
+      "ref": "memo"
+    },
+    {
+      "pred": "AD                                                              ",
+      "ref": "letter"
+    },
+    {
+      "pred": "AD                                                              ",
+      "ref": "letter"
+    },
+    {
+      "pred": "AD                                                              ",
+      "ref": "form"
+    },
+    {
+      "pred": "AD                                                              ",
+      "ref": "form"
+    }
+  ]
+}

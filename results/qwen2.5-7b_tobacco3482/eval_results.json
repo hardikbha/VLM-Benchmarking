@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5-7b",
+  "dataset": "tobacco3482",
+  "split": "test",
+  "num_samples": 300,
+  "metrics": {
+    "accuracy": 0.09,
+    "char_rougeL": 0.2454676135712749
+  },
+  "sample_predictions": [
+    {
+      "pred": "Form",
+      "ref": "memo"
+    },
+    {
+      "pred": "Form",
+      "ref": "letter"
+    },
+    {
+      "pred": "Form",
+      "ref": "letter"
+    },
+    {
+      "pred": "The document is classified as \"Letter\".",
+      "ref": "form"
+    },
+    {
+      "pred": "ADVE",
+      "ref": "form"
+    }
+  ]
+}

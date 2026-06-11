@@ -1,0 +1,39 @@
+{
+  "model": "pixtral-12b",
+  "dataset": "docvqa",
+  "num_samples": 300,
+  "metrics": {
+    "Primary_Metric": 0.27511560442719296,
+    "Exact_Match": 0.19666666666666666,
+    "ANLS": 0.27511560442719296,
+    "Accuracy": 0.30333333333333334,
+    "OCR_Baseline_Metric": 0.2645574182592507,
+    "Vision_Gain": 0.01055818616794224,
+    "CI_Lower": 0.22770581626374065,
+    "CI_Upper": 0.3250446172232076,
+    "Avg_Latency_sec": 1.0220232626081756,
+    "Peak_GPU_GB": 9.207923412322998
+  },
+  "sample_predictions": [
+    {
+      "pred": "The 'actual' value per 1000, during the year 1975 is approximately 0.28.",
+      "ref": "['0.28']"
+    },
+    {
+      "pred": "",
+      "ref": "['university of california', 'University of California', 'university of california, san diego']"
+    },
+    {
+      "pred": "duc",
+      "ref": "['itc limited', 'ITC Limited']"
+    },
+    {
+      "pred": "",
+      "ref": "['san diego', 'San Diego']"
+    },
+    {
+      "pred": "",
+      "ref": "['Paul']"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+#!/bin/bash
+#PBS -N VLM_EvalOnly
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=4
+#PBS -j oe
+#PBS -o /home/sachin.chaudhary/saumya_work/VLM-Benchmarking/logs/eval_only_pbs.log
+
+set -uo pipefail
+
+WORKDIR="/home/sachin.chaudhary/saumya_work/VLM-Benchmarking"
+cd "$WORKDIR"
+mkdir -p logs
+
+echo "[START] $(date) | Job: $PBS_JOBID | Node: $(hostname)"
+nvidia-smi --query-gpu=index,name,memory.free,memory.total --format=csv,noheader
+echo "============================================"
+
+source "$WORKDIR/venv/bin/activate"
+python -c "import torch; print('[INFO] torch:', torch.__version__, '| CUDA:', torch.cuda.is_available(), '| GPUs:', torch.cuda.device_count())"
+
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$WORKDIR:${PYTHONPATH:-}"
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+# All 18 experiments that have adapter_config.json (= training succeeded)
+EXPERIMENTS=(
+    "qwen2.5-7b funsd"
+    "qwen2.5-7b cord"
+    "qwen2.5-7b rvl_cdip"
+    "qwen2.5-7b tobacco3482"
+    "qwen2.5-7b docvqa"
+    "qwen2.5-7b textvqa"
+    "pixtral-12b funsd"
+    "pixtral-12b cord"
+    "pixtral-12b rvl_cdip"
+    "pixtral-12b tobacco3482"
+    "pixtral-12b docvqa"
+    "pixtral-12b textvqa"
+    "llava1.5-7b funsd"
+    "llava1.5-7b cord"
+    "llava1.5-7b rvl_cdip"
+    "llava1.5-7b tobacco3482"
+    "llava1.5-7b docvqa"
+    "llava1.5-7b textvqa"
+)
+
+TOTAL=${#EXPERIMENTS[@]}
+DONE=0
+FAILED=0
+IDX=0
+
+for EXP in "${EXPERIMENTS[@]}"; do
+    IDX=$((IDX+1))
+    MODEL=$(echo "$EXP" | cut -d' ' -f1)
+    DATASET=$(echo "$EXP" | cut -d' ' -f2)
+    OUT="$WORKDIR/results/${MODEL}_${DATASET}"
+    LOG="$WORKDIR/logs/${MODEL}_${DATASET}_eval.log"
+
+    echo ""
+    echo "============================================"
+    echo "[PROGRESS] $IDX/$TOTAL  |  $MODEL / $DATASET  |  $(date)"
+    echo "============================================"
+
+    # Skip if eval already done
+    if [ -f "$OUT/eval_results.json" ]; then
+        echo "[SKIP] Eval already done"
+        DONE=$((DONE+1))
+        continue
+    fi
+
+    # Skip if training not done
+    if [ ! -f "$OUT/adapter_config.json" ]; then
+        echo "[SKIP] Training not complete (no adapter_config.json)"
+        continue
+    fi
+
+    echo "[EVAL] $MODEL on $DATASET ..."
+    python "$WORKDIR/scripts/evaluate.py" \
+        --model      "$MODEL"   \
+        --dataset    "$DATASET" \
+        --checkpoint "$OUT"     \
+        --max_samples 500       \
+        2>&1 | tee "$LOG"
+
+    if [ -f "$OUT/eval_results.json" ]; then
+        echo "[DONE] Eval saved to $OUT/eval_results.json"
+        DONE=$((DONE+1))
+    else
+        echo "[FAIL] Eval failed for $MODEL / $DATASET"
+        FAILED=$((FAILED+1))
+    fi
+done
+
+echo ""
+echo "============================================"
+echo "[JOB COMPLETE] $(date)"
+echo "  Completed : $DONE / $TOTAL"
+echo "  Failed    : $FAILED"
+echo "============================================"
+
+# Print results summary
+echo ""
+echo "=== RESULTS SUMMARY ==="
+python3 -c "
+import json, os, glob
+results_dir = '$WORKDIR/results'
+rows = []
+for d in sorted(os.listdir(results_dir)):
+    f = os.path.join(results_dir, d, 'eval_results.json')
+    if os.path.exists(f):
+        data = json.load(open(f))
+        m = data['metrics']
+        metric_val = list(m.values())[0] if m else None
+        metric_key = list(m.keys())[0] if m else 'N/A'
+        rows.append((data['model'], data['dataset'], metric_key, metric_val))
+print(f'{\"Model\":<18} {\"Dataset\":<14} {\"Metric\":<14} {\"Value\":<8}')
+print('-'*58)
+for model, dataset, key, val in rows:
+    val_str = f'{val:.4f}' if val is not None else 'N/A'
+    print(f'{model:<18} {dataset:<14} {key:<14} {val_str:<8}')
+"
